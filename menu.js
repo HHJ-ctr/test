@@ -1,6 +1,7 @@
 const homeView = document.getElementById("home-view");
 const detailView = document.getElementById("detail-view");
 const menuSection = document.getElementById("menu");
+const dishList = document.getElementById("dish-list");
 const vegetarianFilter = /** @type {HTMLInputElement} */ (document.getElementById("vegetarian-filter"));
 const homeTitle = "橄榄树意式小馆 · Trattoria Oliva";
 let activeDish = null;
@@ -49,7 +50,7 @@ function renderMenu() {
   const visibleDishes = vegetarianFilter.checked
     ? dishes.filter(dish => dish.vegetarianConfirmed === true)
     : dishes;
-  document.getElementById("dish-list").innerHTML = visibleDishes.map(dishCard).join("");
+  dishList.innerHTML = visibleDishes.map(dishCard).join("");
   document.getElementById("dish-count").textContent = `共 ${visibleDishes.length} 道菜品`;
   document.getElementById("empty-menu").hidden = !vegetarianFilter.checked || visibleDishes.length > 0;
 }
@@ -73,7 +74,7 @@ function renderRoute(initial = false) {
   }
   document.title = homeTitle;
   const previousCard = previousDish && document.getElementById("card-" + previousDish.id);
-  if (previousCard && hash !== "#home") {
+  if (previousCard && (hash !== "#home" || history.state?.menuCardId === previousCard.id)) {
     previousCard.focus({ preventScroll: true });
     previousCard.scrollIntoView({ block: "nearest", behavior: "instant" });
   } else if (hash === "#menu") {
@@ -84,6 +85,14 @@ function renderRoute(initial = false) {
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 }
+
+// Back can return to a card on #home, which is also the target of the home links.
+dishList.addEventListener("click", event => {
+  const card = event.target instanceof Element && event.target.closest(".dish-card");
+  if (card) {
+    history.replaceState({ ...history.state, menuCardId: card.id }, "");
+  }
+});
 
 vegetarianFilter.checked = false;
 vegetarianFilter.addEventListener("change", renderMenu);
