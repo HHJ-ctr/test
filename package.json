@@ -1,0 +1,10 @@
+{
+  "name": "trattoria-oliva",
+  "private": true,
+  "scripts": {
+    "test": "playwright test tests"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.60.0"
+  }
+}
