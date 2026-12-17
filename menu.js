@@ -4,7 +4,7 @@ const dishes = [
     name: "玛格丽特披萨",
     italian: "Pizza Margherita",
     category: "披萨",
-    price: 68,
+    price: 168,
     alt: "焦香的薄底披萨上铺着番茄酱、马苏里拉奶酪和新鲜罗勒",
     summary: "番茄、马苏里拉与新鲜罗勒，搭配薄脆饼底。",
     ingredients: ["小麦面粉", "番茄", "马苏里拉奶酪", "罗勒", "橄榄油"],
